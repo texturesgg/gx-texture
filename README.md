@@ -1,7 +1,7 @@
 # `gx-texture`
 
 Pure-Rust, zero-unsafe codec for Nintendo GameCube and Wii GX texture and TLUT
-(palette) formats.
+(palette) formats, with first-party C99, Python, and WebAssembly bindings.
 
 Works directly on raw texel and palette bytes, with no container, file I/O, or
 GPU dependencies. Compiles for native targets and `wasm32-unknown-unknown`.
@@ -28,7 +28,16 @@ GPU dependencies. Compiles for native targets and `wasm32-unknown-unknown`.
 - **Palette quantization** (`build_palette`): median cut with k-means refinement
   in stored palette color space.
 
-## Features
+## Language bindings
+
+| Language | Location | Artifact |
+| --- | --- | --- |
+| **Rust** | crate root (`gx-texture`) | Pure Rust, `#![forbid(unsafe_code)]`, optional `parallel` feature (`rayon`) |
+| **C99 / C++ / Zig / Swift / Go / C#** | [`bindings/c`](bindings/c/README.md) | `gx_texture.h` + `libgx_texture.{a,so,dylib}` / `gx_texture.{lib,dll}`, CMake & `pkg-config`, caller-owned buffers (no heap frees) |
+| **Python (3.11+ / Blender)** | [`bindings/python`](bindings/python/README.md) | PyO3 `abi3-py311` wheels, buffer protocol (`bytes`, `bytearray`, `memoryview`, NumPy), PEP 561 `.pyi` stubs |
+| **WebAssembly / JS / TS** | [`bindings/wasm`](bindings/wasm/README.md) | `@texturesgg/gx-texture` (`web`, `bundler`, `nodejs` targets, `.d.ts` types, ~140 KB `.wasm`) |
+
+## Features (Rust)
 
 - `parallel` (off by default): enables `rayon` parallelism for block encoding
   and palette refinement.

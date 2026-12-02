@@ -1,0 +1,28 @@
+[package]
+name = "gx-texture-c"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+authors = ["Saavylab LLC <jayson@saavylab.com>"]
+repository = "https://github.com/texturesgg/gx-texture"
+description = "C99 ABI bindings for gx-texture"
+publish = false
+
+[lib]
+name = "gx_texture"
+crate-type = ["staticlib", "cdylib"]
+doc = false
+doctest = false
+
+[features]
+default = []
+parallel = ["gx-texture/parallel"]
+
+[dependencies]
+gx-texture = { path = "../.." }
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

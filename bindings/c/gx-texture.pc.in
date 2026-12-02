@@ -1,0 +1,10 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: gx-texture
+Description: GameCube and Wii GX texture and TLUT codec (C99 ABI)
+Version: @VERSION@
+Libs: -L${libdir} -lgx_texture
+Cflags: -I${includedir}

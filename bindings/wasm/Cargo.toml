@@ -1,0 +1,25 @@
+[workspace]
+
+[package]
+name = "gx-texture-wasm"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+authors = ["Saavylab LLC <jayson@saavylab.com>"]
+repository = "https://github.com/texturesgg/gx-texture"
+description = "WebAssembly / JavaScript / TypeScript bindings for gx-texture"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gx-texture = { path = "../.." }
+wasm-bindgen = "0.2.130"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

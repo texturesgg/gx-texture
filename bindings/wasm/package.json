@@ -1,0 +1,50 @@
+{
+  "name": "@texturesgg/gx-texture",
+  "version": "0.3.0",
+  "description": "WebAssembly GameCube and Wii GX texture and TLUT codec (decode, encode, CMPR, palette quantization)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/texturesgg/gx-texture.git",
+    "directory": "bindings/wasm"
+  },
+  "keywords": ["gamecube", "wii", "gx", "texture", "cmpr", "wasm"],
+  "main": "./nodejs/gx_texture.js",
+  "module": "./bundler/gx_texture.js",
+  "types": "./bundler/gx_texture.d.ts",
+  "exports": {
+    ".": {
+      "node": {
+        "types": "./nodejs/gx_texture.d.ts",
+        "require": "./nodejs/gx_texture.js",
+        "default": "./nodejs/gx_texture.js"
+      },
+      "browser": {
+        "types": "./web/gx_texture.d.ts",
+        "import": "./web/gx_texture.js"
+      },
+      "import": {
+        "types": "./bundler/gx_texture.d.ts",
+        "default": "./bundler/gx_texture.js"
+      },
+      "default": {
+        "types": "./web/gx_texture.d.ts",
+        "default": "./web/gx_texture.js"
+      }
+    },
+    "./web": {
+      "types": "./web/gx_texture.d.ts",
+      "default": "./web/gx_texture.js"
+    },
+    "./bundler": {
+      "types": "./bundler/gx_texture.d.ts",
+      "default": "./bundler/gx_texture.js"
+    },
+    "./nodejs": {
+      "types": "./nodejs/gx_texture.d.ts",
+      "default": "./nodejs/gx_texture.js"
+    }
+  },
+  "files": ["web/", "bundler/", "nodejs/", "README.md", "LICENSE"],
+  "sideEffects": false
+}

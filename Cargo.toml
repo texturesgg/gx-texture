@@ -1,0 +1,28 @@
+[package]
+name = "gx-texture"
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+authors = ["Saavylab LLC <jayson@saavylab.com>"]
+repository = "https://github.com/texturesgg/gx-texture"
+readme = "README.md"
+keywords = ["gamecube", "wii", "gx", "texture", "cmpr"]
+categories = ["encoding", "graphics", "game-development"]
+description = "Pure-Rust GameCube and Wii GX texture codec: decode, encode, CMPR, and palette quantization"
+include = ["/Cargo.toml", "/LICENSE", "/README.md", "/src/**"]
+
+[features]
+default = []
+# Enable multi-threaded block encoding and palette refinement with rayon.
+parallel = ["dep:rayon"]
+
+[dependencies]
+rayon = { version = "1", optional = true }
+thiserror = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

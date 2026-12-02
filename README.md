@@ -30,12 +30,57 @@ GPU dependencies. Compiles for native targets and `wasm32-unknown-unknown`.
 
 ## Language bindings
 
-| Language | Location | Artifact |
+`gx-texture` is written in Rust and ships first-party bindings in this
+repository so native, Python, and web projects can use the same codec without
+re-implementing GX tiling, bit replication, or CMPR compression.
+
+| Target | Directory | Notes |
 | --- | --- | --- |
-| **Rust** | crate root (`gx-texture`) | Pure Rust, `#![forbid(unsafe_code)]`, optional `parallel` feature (`rayon`) |
-| **C99 / C++ / Zig / Swift / Go / C#** | [`bindings/c`](bindings/c/README.md) | `gx_texture.h` + `libgx_texture.{a,so,dylib}` / `gx_texture.{lib,dll}`, CMake & `pkg-config`, caller-owned buffers (no heap frees) |
-| **Python (3.11+ / Blender)** | [`bindings/python`](bindings/python/README.md) | PyO3 `abi3-py311` wheels, buffer protocol (`bytes`, `bytearray`, `memoryview`, NumPy), PEP 561 `.pyi` stubs |
-| **WebAssembly / JS / TS** | [`bindings/wasm`](bindings/wasm/README.md) | `@texturesgg/gx-texture` (`web`, `bundler`, `nodejs` targets, `.d.ts` types, ~140 KB `.wasm`) |
+| **Rust** | crate root (`gx-texture`) | `#![forbid(unsafe_code)]`, minimal deps (`thiserror` only; optional `parallel` feature via `rayon`), compiles for native and `wasm32-unknown-unknown` |
+| **C99 / C++ / Zig / Swift / Go / C#** | [`bindings/c`](bindings/c/README.md) | Single header (`gx_texture.h`), static and shared libraries (`libgx_texture.{a,so,dylib}`, `gx_texture.{lib,dll}`), CMake (`GxTextureConfig.cmake`) and `pkg-config` (`gx-texture.pc`), caller-owned buffers with no allocator coupling |
+| **Python 3.11+ (Blender, scripts)** | [`bindings/python`](bindings/python/README.md) | PyO3 `abi3-py311` wheels, accepts any buffer-protocol object (`bytes`, `bytearray`, `memoryview`, NumPy arrays), releases the GIL during encode/decode, includes PEP 561 `.pyi` type stubs |
+| **WebAssembly / JS / TypeScript** | [`bindings/wasm`](bindings/wasm/README.md) | `@texturesgg/gx-texture` with `web`, `bundler`, and `nodejs` entrypoints, `.d.ts` definitions, no `SharedArrayBuffer` requirement |
+
+Tagged releases (`v*`) build and attach prebuilt C99 archives (`x86_64-linux`,
+`aarch64-macos`, `x86_64-windows`), Python wheels, and the WASM package tarball
+to GitHub Releases alongside the crates.io publish.
+
+### C99 ABI (`bindings/c`)
+
+The C ABI is the shared FFI layer for C, C++, Zig (`@cImport`), Swift, Go
+(`cgo`), and C# (P/Invoke). Every function writes into caller-provided buffers
+and returns a `GxTextureResult` status code (`0` on success), so callers never
+need to free library-allocated memory.
+
+```bash
+cargo build --release -p gx-texture-c          # add --features parallel for rayon
+```
+
+See [`bindings/c/README.md`](bindings/c/README.md) for C, Zig, and C# usage
+examples and CMake/`pkg-config` integration.
+
+### Python (`bindings/python`)
+
+Built with PyO3 (`abi3-py311`) and `maturin` with multi-threaded `rayon`
+encoding enabled by default:
+
+```bash
+cd bindings/python && maturin build --release
+```
+
+See [`bindings/python/README.md`](bindings/python/README.md) for API usage.
+
+### WebAssembly / JS / TS (`bindings/wasm`)
+
+Builds `web`, `bundler`, and `nodejs` targets via `wasm-bindgen`:
+
+```bash
+./bindings/wasm/build.sh
+node --test bindings/wasm/tests/smoke.mjs
+```
+
+See [`bindings/wasm/README.md`](bindings/wasm/README.md) for browser and Node.js
+usage.
 
 ## Features (Rust)
 

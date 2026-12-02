@@ -25,6 +25,9 @@ parallel = ["dep:rayon"]
 rayon = { version = "1", optional = true }
 thiserror = "2"
 
+[package.metadata.docs.rs]
+all-features = true
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"

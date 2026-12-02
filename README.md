@@ -84,6 +84,12 @@ usage.
 
 ## Features (Rust)
 
+```bash
+cargo add gx-texture
+# or with multi-threaded rayon encoding:
+cargo add gx-texture --features parallel
+```
+
 - `parallel` (off by default): enables `rayon` parallelism for block encoding
   and palette refinement.
 

@@ -20,10 +20,24 @@
 //! assert_eq!(decoded.len(), rgba.len());
 //! ```
 
+#![cfg_attr(not(feature = "c-api"), forbid(unsafe_code))]
+
+#[forbid(unsafe_code)]
 mod decode;
+#[forbid(unsafe_code)]
 mod encode;
+/// Optional C99/C++17 FFI bindings (`c-api` feature).
+#[cfg(feature = "c-api")]
+pub mod ffi;
+#[forbid(unsafe_code)]
 mod format;
+#[forbid(unsafe_code)]
 mod palette;
+
+/// Canonical C99/C++17 header (`include/gx_texture.h`) bundled in the crate
+/// tarball so C/C++ and Rust-bundling hosts can emit or include it directly
+/// without duplicating ABI declarations.
+pub const C_HEADER: &str = include_str!("../include/gx_texture.h");
 
 pub use decode::{
     DecodeError, DecodeOptions, IntensityAlpha, decode, decode_into, decode_palette, decode_palette_into, decode_with,

@@ -4,7 +4,7 @@ import gx_texture as gx
 
 
 def test_format_metadata():
-    assert gx.__version__ == "0.3.0"
+    assert gx.__version__ == "0.3.1"
     assert gx.MAX_PALETTE_ENTRIES == 16384
     assert gx.TextureFormat.from_gx(14) == gx.TextureFormat.CMPR
     assert gx.TextureFormat.CMPR.to_gx() == 14

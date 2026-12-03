@@ -14,12 +14,14 @@ C99, Python, and WebAssembly bindings.
 
 ## Layout & conventions
 
-- Root crate (`gx-texture`): `#![forbid(unsafe_code)]`, `#![warn(missing_docs)]`.
-  Keep default dependencies minimal (`thiserror` only) and `rayon` opt-in behind
-  the `parallel` feature so `wasm32-unknown-unknown` builds cleanly by default.
-- `bindings/c` (`gx-texture-c`, workspace member): C99 ABI (`include/gx_texture.h`)
-  writing exclusively into caller-owned buffers, with `catch_unwind` at every
-  FFI boundary.
+- Root crate (`gx-texture`): `#![cfg_attr(not(feature = "c-api"), forbid(unsafe_code))]`
+  with `#[forbid(unsafe_code)]` on every non-FFI module and `#![warn(missing_docs)]`.
+  Keep default dependencies minimal (`thiserror` only), `rayon` opt-in behind
+  `parallel`, and C99/C++17 FFI (`src/ffi.rs` + `export_c_api!()` + `C_HEADER`
+  from root `include/gx_texture.h`) opt-in behind `c-api` so
+  `wasm32-unknown-unknown` builds cleanly with zero `unsafe`.
+- `bindings/c` (`gx-texture-c`, workspace member): thin `staticlib`/`cdylib`
+  re-exporting `gx_texture::export_c_api!()` paired with root `include/gx_texture.h`.
 - `bindings/python` (`gx-texture-py`, standalone mini-workspace): PyO3 `abi3-py311`
   wheel with `#![forbid(unsafe_code)]`, PEP 561 stubs, and `pytest` tests.
 - `bindings/wasm` (`gx-texture-wasm`, standalone mini-workspace): `wasm-bindgen`
@@ -27,7 +29,7 @@ C99, Python, and WebAssembly bindings.
   `node --test` tests.
 - `rustfmt.toml` sets `max_width = 120`.
 - When bumping the version, update root `Cargo.toml`, `bindings/c/Cargo.toml`,
-  `bindings/c/include/gx_texture.h`, `bindings/python/{Cargo.toml,pyproject.toml}`,
+  `include/gx_texture.h`, `bindings/python/{Cargo.toml,pyproject.toml}`,
   and `bindings/wasm/{Cargo.toml,package.json}` together.
 
 ## Verification

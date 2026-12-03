@@ -16,7 +16,7 @@ on:
     paths:
       - Cargo.toml
       - bindings/*/Cargo.toml
-      - bindings/c/include/gx_texture.h
+      - include/gx_texture.h
       - bindings/python/pyproject.toml
       - bindings/wasm/package.json
       - .github/workflows/release.yml
@@ -45,9 +45,9 @@ jobs:
           set -euo pipefail
           tag_version="${GITHUB_REF_NAME#v}"
           rust_version="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "gx-texture") | .version')"
-          c_major="$(awk '/^#define GX_TEXTURE_VERSION_MAJOR /{print $3}' bindings/c/include/gx_texture.h)"
-          c_minor="$(awk '/^#define GX_TEXTURE_VERSION_MINOR /{print $3}' bindings/c/include/gx_texture.h)"
-          c_patch="$(awk '/^#define GX_TEXTURE_VERSION_PATCH /{print $3}' bindings/c/include/gx_texture.h)"
+          c_major="$(awk '/^#define GX_TEXTURE_VERSION_MAJOR /{print $3}' include/gx_texture.h)"
+          c_minor="$(awk '/^#define GX_TEXTURE_VERSION_MINOR /{print $3}' include/gx_texture.h)"
+          c_patch="$(awk '/^#define GX_TEXTURE_VERSION_PATCH /{print $3}' include/gx_texture.h)"
           c_version="${c_major}.${c_minor}.${c_patch}"
           py_version="$(awk -F'"' '/^version = /{print $2; exit}' bindings/python/pyproject.toml)"
           wasm_version="$(jq -r '.version' bindings/wasm/package.json)"
@@ -70,7 +70,7 @@ jobs:
           cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
           cargo clippy --locked --no-default-features --target wasm32-unknown-unknown -- -D warnings
           cargo test --locked --workspace --all-features
-          cargo doc --locked --no-deps
+          cargo doc --locked --all-features --no-deps
           cargo package --locked
 
   build-c:
@@ -107,7 +107,7 @@ jobs:
           ver="${GITHUB_REF_NAME:-v0.0.0}"
           pkg="gx-texture-c-${ver}-${{ matrix.target }}"
           mkdir -p "$pkg/include" "$pkg/lib/pkgconfig" "$pkg/lib/cmake/GxTexture"
-          cp bindings/c/include/gx_texture.h "$pkg/include/"
+          cp include/gx_texture.h "$pkg/include/"
           cp target/release/libgx_texture.a "$pkg/lib/"
           if [ "${{ matrix.os }}" = "macos" ]; then
             cp target/release/libgx_texture.dylib "$pkg/lib/"
@@ -129,7 +129,7 @@ jobs:
           $ver = if ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME } else { 'v0.0.0' }
           $pkg = "gx-texture-c-$ver-${{ matrix.target }}"
           New-Item -ItemType Directory -Force "$pkg/include", "$pkg/lib/cmake/GxTexture", "dist" | Out-Null
-          Copy-Item bindings/c/include/gx_texture.h "$pkg/include/"
+          Copy-Item include/gx_texture.h "$pkg/include/"
           Copy-Item target/release/gx_texture.lib, target/release/gx_texture.dll, target/release/gx_texture.dll.lib "$pkg/lib/"
           Copy-Item bindings/c/GxTextureConfig.cmake "$pkg/lib/cmake/GxTexture/"
           Copy-Item LICENSE, bindings/c/README.md "$pkg/"

@@ -5,7 +5,7 @@ default-members = ["."]
 
 [package]
 name = "gx-texture"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
 license = "MIT"
 authors = ["Saavylab LLC <jayson@saavylab.com>"]
@@ -14,12 +14,16 @@ readme = "README.md"
 keywords = ["gamecube", "wii", "gx", "texture", "cmpr"]
 categories = ["encoding", "graphics", "game-development"]
 description = "Pure-Rust GameCube and Wii GX texture codec: decode, encode, CMPR, and palette quantization"
-include = ["/Cargo.toml", "/LICENSE", "/README.md", "/src/**"]
+include = ["/Cargo.toml", "/LICENSE", "/README.md", "/include/**", "/src/**"]
 
 [features]
 default = []
 # Enable multi-threaded block encoding and palette refinement with rayon.
 parallel = ["dep:rayon"]
+# Optional C99/C++17 FFI (`gx_texture_*` and `gx_palette_*` symbols) for C/C++
+# hosts and Rust-bundling staticlib hosts (single source of truth for
+# `bindings/c`).
+c-api = []
 
 [dependencies]
 rayon = { version = "1", optional = true }
@@ -29,7 +33,6 @@ thiserror = "2"
 all-features = true
 
 [lints.rust]
-unsafe_code = "forbid"
 missing_docs = "warn"
 
 [lints.clippy]

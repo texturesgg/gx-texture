@@ -11,7 +11,8 @@ cargo build --release -p gx-texture-c
 ```
 
 Outputs `target/release/libgx_texture.{a,so,dylib}` (or `gx_texture.{lib,dll}`
-on Windows). Header lives at `bindings/c/include/gx_texture.h`.
+on Windows). Header lives at `include/gx_texture.h` (also bundled in the
+`gx-texture` crate tarball and exported as `gx_texture::C_HEADER`).
 
 Enable multi-threaded `rayon` encoding with `--features parallel`.
 

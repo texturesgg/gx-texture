@@ -21,7 +21,7 @@ extern "C" {
 
 #define GX_TEXTURE_VERSION_MAJOR 0
 #define GX_TEXTURE_VERSION_MINOR 3
-#define GX_TEXTURE_VERSION_PATCH 0
+#define GX_TEXTURE_VERSION_PATCH 1
 
 /* Maximum number of entries a GX palette can hold (GX_TF_C14X2 14-bit index). */
 #define GX_TEXTURE_MAX_PALETTE_ENTRIES 16384u
@@ -121,7 +121,7 @@ typedef struct GxOverwriteStats {
     size_t changed_blocks;
 } GxOverwriteStats;
 
-/* Returns the library version string (e.g. "0.3.0"). Static lifetime. */
+/* Returns the library version string (e.g. "0.3.1"). Static lifetime. */
 GX_TEXTURE_API const char *gx_texture_version_string(void);
 
 /* Returns a human-readable description for a GxTextureResult code. Static lifetime. */

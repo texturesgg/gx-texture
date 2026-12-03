@@ -1,6 +1,6 @@
 {
   "name": "@texturesgg/gx-texture",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "WebAssembly GameCube and Wii GX texture and TLUT codec (decode, encode, CMPR, palette quantization)",
   "license": "MIT",
   "repository": {

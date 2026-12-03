@@ -11,7 +11,7 @@
 #include "gx_texture.h"
 
 static void test_metadata(void) {
-    assert(strcmp(gx_texture_version_string(), "0.3.0") == 0);
+    assert(strcmp(gx_texture_version_string(), "0.3.1") == 0);
     assert(strcmp(gx_texture_result_string(GX_TEXTURE_OK), "ok") == 0);
     assert(strcmp(gx_texture_format_name(GX_TEXTURE_FORMAT_CMPR), "CMPR") == 0);
     assert(gx_texture_format_name(99) == NULL);

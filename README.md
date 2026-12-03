@@ -92,6 +92,9 @@ cargo add gx-texture --features parallel
 
 - `parallel` (off by default): enables `rayon` parallelism for block encoding
   and palette refinement.
+- `c-api` (off by default): enables the C99/C++17 FFI module (`gx_texture::ffi`)
+  and `gx_texture::export_c_api!()` macro for Rust-bundling staticlib hosts
+  (paired with the bundled `include/gx_texture.h` / `gx_texture::C_HEADER`).
 
 ## License
 
